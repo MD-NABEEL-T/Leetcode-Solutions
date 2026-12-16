@@ -16,32 +16,31 @@
 
 
 class Solution {
-    public int smallestDivisor(int[] nums, int threshold) {
-        int low = 1;
-        int high = 0;
-
-        for (int num : nums) {
-            high = Math.max(high, num);
+    public int smallestDivisor(int[] arr, int threshold) {
+        int maxi=Integer.MIN_VALUE;
+        for(int i=0;i<arr.length;i++){
+            maxi=Math.max(maxi,arr[i]);
         }
 
-        int result = high;
+        int low=1;
+        int high=maxi;
+        int result=-1;
 
-        while (low <= high) {
-            int mid = low + (high - low) / 2;
-            int sum = 0;
+        while(low<=high){
+            int mid= low + (high-low)/2;
 
-            for (int num : nums) {
-                sum += (num + mid - 1) / mid;
+            int sum=0;
+            for(int j=0;j<arr.length;j++){
+                sum+=Math.ceil((double)arr[j]/(double)mid);
             }
-
-            if (sum <= threshold) {
-                result = mid;
-                high = mid - 1;
-            } else {
-                low = mid + 1;
+            if(sum<=threshold){
+                result=mid;
+                high=mid-1;
+            }
+            else{
+                low=mid+1;
             }
         }
-
         return result;
     }
 }
