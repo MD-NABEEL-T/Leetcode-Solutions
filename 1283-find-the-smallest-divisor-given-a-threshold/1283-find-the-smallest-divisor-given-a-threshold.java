@@ -32,6 +32,9 @@ class Solution {
             int sum=0;
             for(int j=0;j<arr.length;j++){
                 sum+=Math.ceil((double)arr[j]/(double)mid);
+                if(sum>threshold){
+                    break;
+                }
             }
             if(sum<=threshold){
                 result=mid;
