@@ -54,7 +54,8 @@ class Solution {
         int maxi=Integer.MIN_VALUE;
         int atmaxCap=0;
         for(int num:weights){
-            maxi=Math.max(maxi,num);
+            // maxi=Math.max(maxi,num);
+            if(maxi<num){maxi=num;}
             atmaxCap+=num;
         }
 
