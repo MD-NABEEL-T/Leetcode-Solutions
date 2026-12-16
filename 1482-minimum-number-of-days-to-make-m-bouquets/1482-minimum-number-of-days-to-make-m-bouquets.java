@@ -42,6 +42,7 @@
 class Solution {
     public int minDays(int[] bloomDay, int m, int k) {
         int maxi=Integer.MIN_VALUE;
+        int mini=Integer.MAX_VALUE;
         int m2=0;
         int result=-1;
 
@@ -51,9 +52,10 @@ class Solution {
 
         for(int i=0;i<bloomDay.length;i++){
             maxi=Math.max(maxi,bloomDay[i]);
+            mini=Math.min(mini,bloomDay[i]);
         }
         
-        int low=1;
+        int low=mini;
         int high=maxi;
         while(low<=high){
             int mid=low+(high-low)/2;
