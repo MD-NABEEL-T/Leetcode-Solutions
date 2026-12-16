@@ -59,9 +59,9 @@ class Solution {
             int mid=low+(high-low)/2;
             int sum=0;
             for(int j=0;j<bloomDay.length;j++){
-                int value=0;
-                value+=Math.ceil((double) bloomDay[j]/mid);
-                if(value==1){
+                // value+=Math.ceil((double) bloomDay[j]/mid);
+                
+                if(bloomDay[j]<=mid){
                     sum++;
                     if(sum==k){
                         sum=0;
